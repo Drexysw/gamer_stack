@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Gamer Stack" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Gamer Stack">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      🎮 GamerStack
+    </div>
+
+    <div class="nav-links">
+      <% if user_signed_in? %>
+        <span style="color: #bdc3c7; margin-right: 1rem;"><%= current_user.email %></span>
+        <%= link_to "My Backlog", games_path, class: "nav-item" %>
+        <%= link_to "Search Free Games", game_search_path, class: "btn-primary" %>
+        <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "nav-item", style: "background: none; border: none; cursor: pointer;" %>
+      <% else %>
+        <%= link_to "Sign In", new_user_session_path, class: "nav-item" %>
+        <%= link_to "Sign Up", new_user_registration_path, class: "btn-primary" %>
+      <% end %>
+    </div>
+  </nav>
+
+  <% if notice %>
+    <div class="alert notice"><%= notice %></div>
+  <% end %>
+  <% if alert %>
+    <div class="alert error"><%= alert %></div>
+  <% end %>
+
+  <main class="container">
+    <%= yield %>
+  </main>
+  </body>
+</html>

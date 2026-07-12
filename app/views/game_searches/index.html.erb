@@ -1,0 +1,47 @@
+<div class="search-container">
+  <h1>Find Your Next Game</h1>
+  <p style="color: #7f8c8d; margin-bottom: 1.5rem;">
+    Try searching by genre: <em>shooter, rpg, strategy, mmo, racing, anime</em>
+  </p>
+
+  <%= form_with url: game_search_path, method: :get, local: true, class: "search-form" do |form| %>
+    <%= form.text_field :query, value: params[:query], placeholder: "Enter a genre...", class: "search-input" %>
+    <%= form.submit "Search API", class: "btn-primary", style: "padding: 0.8rem 1.5rem; font-size: 1.1rem;" %>
+  <% end %>
+</div>
+
+<% if @results.any? %>
+  <div class="games-grid">
+    <% @results.each do |result| %>
+      <div class="game-card">
+        <img src="<%= result['thumbnail'] %>" alt="<%= result['title'] %>">
+
+        <div class="game-card-content">
+          <h3><%= result['title'] %></h3>
+          <div><span class="badge"><%= result['genre'] %></span></div>
+
+          <p style="font-size: 0.9rem; color: #555;">
+            <%= result['short_description'].truncate(90) %>
+          </p>
+
+          <div style="margin-top: auto; padding-top: 1rem;">
+            <div style="margin-bottom: 0.5rem;">
+              <%= link_to "💬 View Global Reviews", global_game_path(result['id'], return_query: params[:query]), style: "display: block; text-align: center; color: #3498db; text-decoration: none; font-weight: bold; font-size: 0.9rem; padding: 0.5rem; border: 1px solid #3498db; border-radius: 6px;" %>
+            </div>
+            <%= button_to "Add to Backlog", games_path(game: {
+              title: result['title'],
+              api_id: result['id'],
+              cover_url: result['thumbnail']
+            }), method: :post, class: "btn-primary", style: "width: 100%; text-align: center;" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+<% elsif params[:query].present? %>
+  <div style="text-align: center; margin-top: 4rem; color: #7f8c8d;">
+    <h2>No games found for "<%= params[:query] %>"</h2>
+    <p>Make sure it is a valid FreeToGame category!</p>
+  </div>
+<% end %>

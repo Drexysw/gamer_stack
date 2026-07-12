@@ -1,0 +1,33 @@
+<div style="margin-bottom: 2rem;">
+  <%= link_to "← Back to Search", game_search_path(query: params[:return_query]), style: "color: #3498db; text-decoration: none; font-weight: bold;" %>
+</div>
+
+<% if @game_info %>
+  <div style="display: flex; gap: 2rem; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 2rem;">
+    <img src="<%= @game_info.cover_url %>" alt="<%= @game_info.title %>" style="width: 200px; border-radius: 8px; object-fit: cover;">
+    <div>
+      <h1 style="margin-top: 0;"><%= @game_info.title %></h1>
+      <p style="color: #7f8c8d;">Global Community Page</p>
+
+      <%= button_to "Add to My Backlog", games_path(game: {
+        title: @game_info.title,
+        api_id: @api_id,
+        cover_url: @game_info.cover_url
+      }), method: :post, class: "btn-primary" %>
+    </div>
+  </div>
+
+  <h2>Community Reviews (<%= @global_reviews.count %>)</h2>
+  <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 600px;">
+    <% @global_reviews.each do |review| %>
+      <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 4px solid #2ecc71;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+          <strong>⭐ <%= review.rating %> / 5</strong>
+          <span style="color: #7f8c8d; font-size: 0.9rem;"><%= review.user&.email || "Anonymous Gamer" %></span>        </div>
+        <p style="margin: 0; line-height: 1.5;"><%= review.content %></p>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p>No community data has been logged for this game yet.</p>
+<% end %>
