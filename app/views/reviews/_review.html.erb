@@ -1,0 +1,11 @@
+<div id="<%= dom_id(review) %>" style="background: white; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #3498db; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <strong style="font-size: 1.2rem;">⭐ <%= review.rating %> / 5</strong>
+    <span style="color: #7f8c8d; font-size: 0.9rem;"><%= review.created_at.strftime("%b %d, %Y") %></span>
+  </div>
+  <p style="margin: 0 0 1rem 0; line-height: 1.5;"><%= review.content %></p>
+  <div style="display: flex; gap: 0.5rem;">
+    <%= link_to "Edit", edit_game_review_path(review.game, review), data: { turbo_stream: true }, style: "background-color: #3498db; width: 100%;" %>
+    <%= button_to "Remove", game_review_path(review.game, review), method: :delete, form: { data: { turbo_confirm: 'Are you sure?' } }, class: "btn-primary", style: "background-color: #e74c3c; width: 100%;" %>
+  </div>
+</div>

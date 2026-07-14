@@ -1,0 +1,16 @@
+    <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+
+      <%= form_with model: [@game, @review], local: true do |f| %>
+        <div style="margin-bottom: 1rem;">
+          <%= f.label :rating, "Rating (1-5 Stars)", style: "display: block; font-weight: bold; margin-bottom: 0.5rem;" %>
+          <%= f.number_field :rating, in: 1..5, style: "width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;" %>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <%= f.label :content, "Your Thoughts", style: "display: block; font-weight: bold; margin-bottom: 0.5rem;" %>
+          <%= f.text_area :content, rows: 4, style: "width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;" %>
+        </div>
+
+        <%= f.submit "Save Review", class: "btn-primary", style: "width: 100%;" %>
+      <% end %>
+    </div>

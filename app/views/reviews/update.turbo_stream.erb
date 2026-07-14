@@ -1,0 +1,10 @@
+<%= turbo_stream.replace @review do %>
+  <%= render "reviews/review", review: @review %>
+<% end %>
+
+<%= turbo_stream.replace "review-form-container" do %>
+  <div id="review-form-container">
+    <h3>Write a Review</h3>
+    <%= render "reviews/form", game: @game, review: @game.reviews.build %>
+  </div>
+<% end %>
