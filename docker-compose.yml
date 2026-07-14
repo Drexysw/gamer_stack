@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    # This forces Rails to run in development mode, bypassing the secret_key error!
+    environment:
+      - RAILS_ENV=development
+    # This clears any old server processes and starts the Rails server
+    command: bash -c "rm -f tmp/pids/server.pid && bundle exec rails s -p 3000 -b '0.0.0.0'"
+    # This syncs your local code to the container so you don't have to rebuild on every code change
+    volumes:
+      - .:/rails
+    ports:
+      - "3000:3000"
