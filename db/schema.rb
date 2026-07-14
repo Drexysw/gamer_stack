@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_09_135544) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_14_000000) do
   create_table "games", force: :cascade do |t|
     t.integer "api_id"
     t.string "cover_url"
@@ -30,8 +30,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_09_135544) do
     t.integer "rating"
     t.string "references"
     t.datetime "updated_at", null: false
-    t.string "user"
+    t.integer "user_id"
     t.index ["game_id"], name: "index_reviews_on_game_id"
+    t.index ["user_id"], name: "index_reviews_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -47,4 +48,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_09_135544) do
   end
 
   add_foreign_key "reviews", "games"
+  add_foreign_key "reviews", "users"
 end

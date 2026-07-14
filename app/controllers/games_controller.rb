@@ -20,12 +20,10 @@ class GamesController < ApplicationController
   # GET /games/1/edit
   def edit
   end
-
   # POST /games or /games.json
   def create
     @game = current_user.games.build(game_params)
     @game.status = "Backlog"
-
     if @game.save
       redirect_to games_path, notice: "'#{@game.title}' was successfully added to your backlog!"
     else
